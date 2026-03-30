@@ -1,0 +1,13 @@
+stages:
+    - test
+
+deploy_test:
+    stage: test
+    only:
+        - test
+    tags:
+        - codegenerator-test
+    script:
+        - echo "Deploying TEST environment..."
+        - docker compose -f docker-compose-test.yml build
+        - docker compose -f docker-compose-test.yml up -d

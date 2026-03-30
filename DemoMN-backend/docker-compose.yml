@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  gateway:
+    container_name: DemoMN-backend
+    build:
+      context: .
+      dockerfile: DockerFile
+    ports:
+      - "5486:8080"
+    restart: always
+    volumes:
+      - /home/sama/CodeGenerator/GeneratedProjects/DemoMN/DemoMN-backend/DemoMN.Infrastructure/Triggers/Generated:/app/Triggers/Generated
+    networks:
+      - public-network
+networks:
+  public-network:
+    external: true

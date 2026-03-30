@@ -1,0 +1,152 @@
+.resizableTextarea {
+    resize: vertical;
+}
+
+.root {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+}
+
+.top {
+    flex-direction: column;
+}
+
+.description {
+    font-size: var(--desc-fs, var(--fs-10, 10px));
+    font-weight: var(--desc-fw, 400);
+    color: var(--desc-color, var(--content-secondary, #666));
+    background-color: var(--desc-bg, transparent);
+    line-height: var(--lh-14, 14px);
+}
+
+.details {
+    font-size: var(--details-fs, 11px);
+    font-weight: var(--details-fw, 400);
+    color: var(--details-color, #9ca3af);
+    margin-left: 6px;
+}
+
+.descriptionContainer {
+    margin-top: 4px;
+    position: absolute;
+    max-width: 100%;
+    bottom: -20px;
+    right: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+}
+
+.textarea {
+    width: 100%;
+    height: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    resize: none;
+    line-height: 20px;
+    font-family: inherit;
+    border: 1px solid var(--border-tertiary, #ccc);
+    border-radius: 8px;
+    font-size: var(--input-fs, var(--fs-14, 14px));
+    font-weight: var(--input-fw, 400);
+    color: var(--input-color, var(--content-tertiary, #666));
+    background: var(--input-bg, var(--background-primary, #fff));
+    outline: none;
+}
+
+.resizableTextarea {
+    resize: vertical;
+}
+
+.textarea::placeholder {
+    font-size: var(--placeholder-fs, 14px);
+    font-weight: var(--placeholder-fw, 400);
+    color: var(--placeholder-color, #98a2b3);
+    background-color: var(--placeholder-bg, transparent);
+}
+
+.labelText {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+    max-width: 100%;
+
+    color: var(--label-color, var(--content-secondary, #333));
+    font-size: var(--label-fs, 12px);
+    font-weight: var(--label-fw, 600);
+    background-color: var(--label-bg, transparent);
+}
+
+.root {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+}
+
+.top {
+    flex-direction: column;
+}
+
+.left {
+    flex-direction: row;
+    align-items: center;
+}
+
+.detailsInline {
+    font-size: var(--details-fs, var(--fs-12, 12px));
+    font-weight: var(--details-fw, 400);
+    color: var(--details-color, var(--content-secondary, #333333));
+    background-color: var(--details-bg, transparent);
+    line-height: var(--lh-16, 16px);
+}
+
+.details {
+    font-size: var(--details-fs, var(--fs-12, 12px));
+    font-weight: var(--details-fw, 400);
+    color: var(--details-color, var(--content-secondary, #333333));
+    background-color: var(--details-bg, transparent);
+    line-height: var(--lh-16, 16px);
+}
+
+.details span {
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    background-color: inherit;
+}
+
+.errorText {
+    color: #e5484d;
+    font-size: 12px;
+    position: absolute;
+    bottom: -18px;
+    z-index: 2222;
+    right: 0;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 400;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    margin-top: 4px;
+}
+
+.required {
+    color: #e5484d;
+    margin-left: 4px;
+}
+
+.successText {
+    color: #2e7d32;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.root:has(.input:disabled) .label,
+.root:has(.input:disabled) .details {
+    color: var(--content-disabled, #a6a6a6);
+}

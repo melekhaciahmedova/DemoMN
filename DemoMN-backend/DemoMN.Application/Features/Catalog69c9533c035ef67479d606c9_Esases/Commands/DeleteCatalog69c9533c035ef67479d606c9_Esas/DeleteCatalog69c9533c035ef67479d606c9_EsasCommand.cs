@@ -1,0 +1,6 @@
+using MediatR;
+using DemoMN.Application.Common.BaseGenerics;
+using DemoMN.Application.Features.Catalog69c9533c035ef67479d606c9_Esases.DTOs.Catalog69c9533c035ef67479d606c9_Esas;
+
+namespace DemoMN.Application.Features.Catalog69c9533c035ef67479d606c9_Esases.Commands.DeleteCatalog69c9533c035ef67479d606c9_Esas;
+public sealed record DeleteCatalog69c9533c035ef67479d606c9_EsasCommand(Guid Id) : IRequest<Result<DeleteCatalog69c9533c035ef67479d606c9_EsasDto>>;

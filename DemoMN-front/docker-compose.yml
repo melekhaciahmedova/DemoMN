@@ -1,0 +1,15 @@
+version: '3.8'
+services:
+  gateway:
+    container_name: DemoMN-front
+    build:
+      context: .
+      dockerfile: DockerFile
+    ports:
+      - 3241:80
+    restart: always
+    networks:
+      - public-network
+networks:
+  public-network:
+    external: true

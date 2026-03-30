@@ -1,0 +1,62 @@
+.container {
+    width: 100%;
+}
+
+.labelWrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transform: translateY(10px);
+}
+
+.label {
+    color: var(--content-secondary, #333);
+    font-feature-settings:
+        'liga' off,
+        'clig' off;
+    font-family: Poppins;
+    font-size: var(--fs-12, 12px);
+    font-style: normal;
+    font-weight: 600;
+    line-height: var(--lh-14, 14px);
+}
+
+.switchButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.inputWrapper {
+    width: 100%;
+}
+
+.datePicker {
+    border-radius: 12px;
+    border: 1px solid var(--foundation-dark-light-active, #909dad);
+    width: 100%;
+}
+
+.inlineContainer {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: row-reverse !important;
+    gap: 10px;
+}
+
+.inlineContainer .labelWrapper {
+    margin-bottom: 0;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.inlineContainer .inputWrapper {
+    flex-grow: 1;
+}
+
+.datePicker {
+    padding: 5px 10px;
+}

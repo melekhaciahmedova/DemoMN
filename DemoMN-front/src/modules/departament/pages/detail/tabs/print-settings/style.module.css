@@ -1,0 +1,29 @@
+.root {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.text {
+    color: var(--content-tertiary, #666);
+    font-feature-settings:
+        'liga' off,
+        'clig' off;
+    font-family: Poppins;
+    font-size: var(--fs-14, 14px);
+    font-style: normal;
+    font-weight: 500;
+    line-height: var(--lh-20, 20px);
+}

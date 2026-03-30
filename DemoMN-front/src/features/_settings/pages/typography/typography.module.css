@@ -1,0 +1,116 @@
+.settingsHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: var(--global-justify-content);
+    gap: var(--pm-100);
+    margin-bottom: 20px;
+}
+
+.settingsHeader .headerTitle {
+    color: var(--content-primary, #1a1a1a);
+    font-size: var(--fs-14, 14px);
+    font-style: normal;
+    font-weight: 500;
+    line-height: var(--lh-20, 20px); /* 142.857% */
+}
+
+.settingsHeader .headerDescription {
+    color: var(--content-tertiary, #666);
+    font-family: Poppins;
+    font-size: var(--fs-12, 12px);
+    font-style: normal;
+    font-weight: 500;
+    line-height: var(--lh-14, 14px); /* 116.667% */
+}
+
+.settingsSection {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    align-self: stretch;
+    margin-bottom: 20px;
+
+    border-radius: var(--br-2xl);
+    background: var(--background-secondary, #f3f3f3);
+}
+
+.settingsSection .section {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+.settingsSection .section > div {
+    flex: 1;
+}
+
+.settingsSection .section h3 {
+    color: var(--content-primary, #1a1a1a);
+    font-size: var(--fs-14, 14px);
+    font-style: normal;
+    font-weight: 500;
+    line-height: var(--lh-20, 20px); /* 142.857% */
+    margin-bottom: 4px;
+}
+
+.settingsSection .section p {
+    color: var(--content-tertiary, #666);
+    font-size: var(--fs-12, 12px);
+    font-style: normal;
+    font-weight: 500;
+    line-height: var(--lh-14, 14px); /* 116.667% */
+}
+
+.switchesContainer > div {
+    padding: 10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.switchesContainer span {
+    color: var(--content-primary, #1a1a1a);
+    font-size: var(--fs-12, 12px);
+    font-style: normal;
+    font-weight: 500;
+    line-height: var(--lh-14, 14px); /* 116.667% */
+}
+
+.sliderDescription {
+    color: var(--content-tertiary, #666);
+    text-align: center;
+    font-size: var(--fs-12, 12px);
+    font-style: normal;
+    font-weight: 400;
+    line-height: var(--lh-14, 14px); /* 116.667% */
+}
+@media (max-width: 620px) {
+    .section {
+        gap: 14px;
+        flex-direction: column;
+    }
+    .sliderContainer {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .settingsHeader {
+        flex-direction: column;
+        gap: var(--pm-400);
+        min-height: auto;
+        align-items: flex-start;
+    }
+    .settingsHeader h2 {
+        font-size: var(--fs-300);
+    }
+
+    .buttonContainer {
+        width: 100%;
+    }
+    .buttonContainer > button {
+        flex: 1;
+    }
+}

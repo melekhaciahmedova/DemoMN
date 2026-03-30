@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\DemoMN.Domain\DemoMN.Domain.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+<ItemGroup><PackageReference Include="AutoMapper" Version="12.0.0" /><PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.0" /><PackageReference Include="Mediatr" Version="12.0.0" /><PackageReference Include="FluentValidation" Version="11.9.0" /><PackageReference Include="Generator.TableComponent" Version="1.0.2" /></ItemGroup></Project>

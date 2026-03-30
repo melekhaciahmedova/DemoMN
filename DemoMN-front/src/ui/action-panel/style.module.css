@@ -1,0 +1,21 @@
+.row {
+    display: flex;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+.buttons {
+    width: 100%;
+    display: flex;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 12px;
+    margin: 6px 0;
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

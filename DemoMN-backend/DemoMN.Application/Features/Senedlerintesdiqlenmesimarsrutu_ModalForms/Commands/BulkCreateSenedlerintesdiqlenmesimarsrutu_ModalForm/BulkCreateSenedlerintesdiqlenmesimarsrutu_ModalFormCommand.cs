@@ -1,0 +1,7 @@
+using System.Collections.Generic;
+using MediatR;
+using DemoMN.Application.Common.BaseGenerics;
+using DemoMN.Application.Features.Senedlerintesdiqlenmesimarsrutu_ModalForms.DTOs.Senedlerintesdiqlenmesimarsrutu_ModalForm;
+
+namespace DemoMN.Application.Features.Senedlerintesdiqlenmesimarsrutu_ModalForms.Commands.BulkCreateSenedlerintesdiqlenmesimarsrutu_ModalForm;
+public sealed record BulkCreateSenedlerintesdiqlenmesimarsrutu_ModalFormCommand(List<BulkCreateSenedlerintesdiqlenmesimarsrutu_ModalFormDto> Items) : IRequest<Result<int>>;

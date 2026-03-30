@@ -1,0 +1,6 @@
+using MediatR;
+using DemoMN.Application.Common.BaseGenerics;
+using DemoMN.Application.Features.Catalog69c9533c035ef67479d606c9_Esases.DTOs.Catalog69c9533c035ef67479d606c9_Esas;
+
+namespace DemoMN.Application.Features.Catalog69c9533c035ef67479d606c9_Esases.Queries.PaginationCatalog69c9533c035ef67479d606c9_Esases;
+public sealed record PaginationCatalog69c9533c035ef67479d606c9_EsasQuery(QueryParams QueryParams) : IRequest<Result<PagedResult<Catalog69c9533c035ef67479d606c9_EsasDto>>>;

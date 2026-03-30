@@ -1,0 +1,6 @@
+using MediatR;
+using DemoMN.Application.Common.BaseGenerics;
+using DemoMN.Application.Features.Senedlerintesdiqlenmesimarsrutu_ModalForms.DTOs.Senedlerintesdiqlenmesimarsrutu_ModalForm;
+
+namespace DemoMN.Application.Features.Senedlerintesdiqlenmesimarsrutu_ModalForms.Queries.PaginationSenedlerintesdiqlenmesimarsrutu_ModalForms;
+public sealed record PaginationSenedlerintesdiqlenmesimarsrutu_ModalFormQuery(QueryParams QueryParams, Guid? Muessise_TabelimuessiselerId = null) : IRequest<Result<PagedResult<Senedlerintesdiqlenmesimarsrutu_ModalFormDto>>>;

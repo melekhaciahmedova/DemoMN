@@ -1,0 +1,92 @@
+.chip {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-200, 4px) var(--space-250, 6px);
+    border-radius: var(--br-xl, 8px);
+    cursor: default;
+    user-select: none;
+    transition: all 0.2s ease-in-out;
+    gap: var(--space-100, 2px);
+    height: 22px;
+}
+
+.chip.clickable {
+    cursor: pointer;
+}
+
+.outline {
+    border: 1px solid var(--border-brand, #0d3caf);
+}
+
+.fill {
+    background: var(--background-brand, #0d3caf);
+}
+
+.outlined-fill {
+    border: 1px solid var(--border-brand, #0d3caf);
+    background: var(--background-selected, #e7eefd);
+}
+
+.avatar {
+    width: 14px;
+    height: 14px;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.left,
+.right {
+    display: flex;
+    padding: var(--space-200, 4px);
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+}
+
+.left svg,
+.right svg {
+    /* width: 6px;
+    height: 6px; */
+}
+
+.label {
+    font-size: var(--fs-12, 12px);
+    font-style: normal;
+    font-weight: 400;
+    line-height: var(--lh-14, 14px);
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.chip.outline .label {
+    color: var(--content-tertiary, #666);
+}
+.chip.outline svg {
+    stroke: var(--content-tertiary, #666);
+    color: var(--content-tertiary, #666);
+}
+
+.chip.fill .label {
+    color: var(--content-secondary-inverse, #f3f3f3);
+}
+.chip.fill svg {
+    stroke: var(--content-secondary-inverse, #f3f3f3);
+    color: var(--content-secondary-inverse, #f3f3f3);
+}
+
+.chip.outlined-fill .label {
+    color: var(--content-brand, #0d3caf);
+}
+.chip.outlined-fill svg {
+    stroke: var(--content-brand, #0d3caf);
+    color: var(--content-brand, #0d3caf);
+}

@@ -1,0 +1,59 @@
+.groupBox {
+    border-radius: 16px;
+    background: transparent;
+    border: 2px solid var(--background-teritary, #ebebeb);
+    margin-bottom: 24px;
+}
+
+.header {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--background-teritary, #ebebeb);
+    border-radius: 13px;
+}
+
+.headerOpen {
+    border-radius: 14px 14px 0 0;
+}
+
+.arrow {
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--content-brand, #0c1f45);
+    border-bottom: 2px solid var(--content-brand, #0c1f45);
+    transform: rotate(-45deg);
+    margin-right: 10px;
+    transition: transform 0.2s ease;
+}
+
+.arrow.open {
+    transform: rotate(45deg);
+}
+
+.title {
+    color: var(--content-brand, #0c1f45);
+    font-size: var(--fs-14, 14px);
+    font-weight: 500;
+    line-height: var(--lh-18, 18px);
+}
+
+.helpIcon {
+    margin-left: auto;
+}
+
+.content {
+    padding: 24px;
+    display: grid;
+    column-gap: 24px;
+    row-gap: 18px;
+    height: calc(100% - 42px);
+    overflow: auto;
+}
+
+.formContent {
+    display: grid;
+    gap: 16px;
+}

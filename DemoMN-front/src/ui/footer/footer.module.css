@@ -1,0 +1,46 @@
+.page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    background: var(--background-primary);
+    padding: var(--space-300, 8px) var(--space-350, 12px);
+    border-radius: var(--br-xxl, 12px);
+}
+
+.statusBlock {
+    padding: 0;
+}
+
+.statusHeader {
+    font-size: var(--fs-14, 14px);
+    width: 100%;
+    font-weight: 500;
+    line-height: var(--lh-20, 20px);
+    margin-bottom: 12px;
+    background-color: var(--background-secondary-brand);
+    padding: var(--space-200, 4px) var(--space-300, 8px);
+    gap: var(--space-300, 8px);
+    border-radius: var(--br-xl, 8px);
+    display: flex;
+    align-items: center;
+    color: var(--content-brand-bold);
+}
+
+.statusList {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.statusItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-14, 14px);
+    font-weight: 500;
+    line-height: var(--lh-20, 20px);
+    color: var(--content-brand-bold);
+}

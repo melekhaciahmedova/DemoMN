@@ -1,0 +1,827 @@
+/* :root {
+  --clr-grey-900: #1a1a1a;
+  --background-primary: #fff;
+  --background-secondary: #f3f3f3;
+  --background-selected: #e7eefd;
+  --content-primary: #1a1a1a;
+  --content-secondary: #333;
+  --content-tertiary: #666;
+  --content-brand: #2563eb;
+  --border-color: #e5e7eb;
+  --fs-12: 12px;
+  --fs-14: 14px;
+  --lh-20: 20px;
+  --br-2xl: 12px;
+} */
+
+.deleteRow {
+    opacity: 0;
+}
+
+.myTd:hover .deleteRow {
+    opacity: 0.6;
+}
+
+.tableWrapper {
+    width: 100%;
+    color: var(--clr-grey-900);
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    box-sizing: border-box;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.tableTitle {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--content-secondary);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tableTitle .required {
+    color: #ef4444;
+}
+.tableHeading {
+    margin-bottom: 16px;
+}
+
+.tableHeadCell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+/* filter wrapper */
+.filterInputWrapper {
+    overflow: hidden;
+    height: 0;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+        height 0.25s ease,
+        opacity 0.25s ease,
+        transform 0.25s ease;
+}
+
+/* opened state */
+.filterInputWrapper.open {
+    height: 28px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* input style */
+.filterInput {
+    width: 100%;
+    padding: 3px 6px;
+    font-size: 12px;
+    border-radius: 4px;
+    border: 1px solid #d1d5db;
+    outline: none;
+}
+
+.filterInput:focus {
+    border-color: #3b82f6;
+}
+
+/* icon hover */
+.filterIcon:hover {
+    color: #3b82f6;
+}
+.tableContainer {
+    background: var(--background-primary);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    padding: 16px;
+    flex-direction: column;
+}
+
+.tableScrollX {
+    overflow-x: auto;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+}
+
+.tableScrollY {
+    overflow-y: auto;
+    height: 100%;
+}
+
+.styledTable {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.styledTable thead tr th {
+    background: var(--background-secondary);
+    padding: 6px 10px;
+    text-align: left;
+    font-size: var(--fs-12);
+    font-weight: 600;
+    color: var(--content-secondary);
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    overflow: visible;
+}
+
+.styledTable thead tr th.colNo {
+    text-align: center;
+}
+
+.tableHeadCell {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all 0.2s ease;
+}
+
+.tableHeadCell .colMenuBtn {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px 3px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    color: var(--content-tertiary);
+    flex-shrink: 0;
+}
+
+.styledTable thead tr th:hover .colMenuBtn {
+    opacity: 1;
+}
+
+.colMenuBtn:hover {
+    background: var(--background-selected);
+    color: var(--content-brand);
+}
+
+.thDragOver {
+    outline: 2px dashed var(--content-brand) !important;
+    outline-offset: -2px;
+}
+
+.dragHandle {
+    cursor: grab;
+    color: #bbb;
+    margin-right: 2px;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+.dragHandle:hover {
+    color: var(--content-brand);
+}
+
+.dragHandle:active {
+    cursor: grabbing;
+}
+
+.colNo {
+    width: 48px;
+    min-width: 48px;
+}
+
+.styledTable tbody tr td.colNo {
+    text-align: center;
+    color: var(--content-tertiary);
+    font-size: var(--fs-12);
+    font-weight: 400;
+}
+
+.styledTable tbody tr td {
+    padding: 6px 8px;
+    font-size: var(--fs-14);
+    color: var(--content-secondary);
+    border-bottom: 1px solid var(--border-color);
+    background: var(--background-primary);
+    vertical-align: middle;
+    min-height: 40px;
+    height: 40px;
+}
+
+.styledTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.styledTable tbody tr.rowSelected td {
+    background: #c8d8f8 !important;
+}
+
+.styledTable tbody tr:hover td {
+    background: #f0f4fc;
+}
+
+.cellInput {
+    width: 100%;
+    border: 1px solid transparent;
+    background: transparent;
+    font-family: 'Poppins', sans-serif;
+    font-size: var(--fs-14);
+    color: var(--content-primary);
+    outline: none;
+    padding: 2px 4px;
+    border-radius: 6px;
+    transition:
+        border-color 0.15s ease,
+        background 0.15s ease;
+}
+
+.cellInput:focus {
+    border-color: var(--content-brand);
+    background: var(--background-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.cellInput.hasError {
+    border-color: #ef4444 !important;
+}
+
+.cellInput[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--content-brand);
+}
+
+select.cellInput {
+    cursor: pointer;
+}
+
+.cellError {
+    font-size: 11px;
+    color: #ef4444;
+    margin-top: 2px;
+    display: block;
+}
+
+/* ── Delete row button ── */
+.deleteRowBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 3px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    color: #ccc;
+    transition:
+        color 0.2s ease,
+        background 0.2s ease;
+}
+
+.deleteRowBtn:hover {
+    color: #ef4444;
+    background: #fee2e2;
+}
+
+/* ── Footer ── */
+.tableFooter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background: var(--background-primary);
+    border-top: 1px solid var(--border-color);
+    font-size: var(--fs-12);
+    color: var(--content-tertiary);
+}
+
+.tableFooterLeft {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.addRowBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border: 1.5px dashed var(--border-color);
+    background: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: var(--fs-12);
+    color: var(--content-tertiary);
+    transition: all 0.2s ease;
+}
+
+.addRowBtn:hover {
+    border-color: var(--content-brand);
+    color: var(--content-brand);
+    background: var(--background-selected);
+}
+
+.addRowBtn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.fixedBadge {
+    font-size: 11px;
+    color: var(--content-tertiary);
+    font-style: italic;
+    padding: 4px 8px;
+    background: var(--background-secondary);
+    border-radius: 6px;
+}
+
+.rowCount {
+    font-size: var(--fs-12);
+    color: var(--content-tertiary);
+}
+
+/* ── Column context menu ── */
+.customColumnMenu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 9999;
+    border-radius: var(--br-2xl);
+    background: var(--background-primary);
+    box-shadow: 0 4px 16px rgba(91, 118, 168, 0.22);
+    overflow: hidden;
+    width: 170px;
+    border: 1px solid var(--border-color);
+}
+
+.customColumnMenuItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 14px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: var(--fs-14);
+    font-weight: 400;
+    color: var(--content-tertiary);
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.customColumnMenuItem:hover {
+    background: var(--background-selected);
+    color: var(--content-brand);
+}
+
+.customColumnMenuItem.danger:hover {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+/* ── Validation banners ── */
+.validationBanners {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.validationBanner {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: var(--fs-12);
+    color: #b91c1c;
+}
+
+/* ── Modals ── */
+.modalOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    padding: 16px;
+}
+
+.modalBox {
+    background: var(--background-primary);
+    border-radius: 16px;
+    box-shadow: 0 8px 40px rgba(91, 118, 168, 0.22);
+    padding: 24px;
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.modalHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.modalTitle {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--content-primary);
+}
+
+.modalCloseBtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--content-tertiary);
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.modalCloseBtn:hover {
+    background: var(--background-secondary);
+    color: var(--content-primary);
+}
+
+.modalDivider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 0;
+}
+
+/* ── Form elements inside modals ── */
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.formRow {
+    display: flex;
+    gap: 10px;
+}
+
+.formRow .formGroup {
+    flex: 1;
+}
+
+.formLabel {
+    font-size: var(--fs-12);
+    font-weight: 500;
+    color: var(--content-secondary);
+}
+
+.formInput,
+.formSelect {
+    padding: 8px 12px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: var(--fs-14);
+    color: var(--content-primary);
+    outline: none;
+    transition: border-color 0.15s ease;
+    background: var(--background-primary);
+    width: 100%;
+}
+
+.formInput:focus,
+.formSelect:focus {
+    border-color: var(--content-brand);
+}
+
+.formCheckLabel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: var(--fs-12);
+    color: var(--content-secondary);
+    font-weight: 400;
+}
+
+.formCheckLabel input[type='checkbox'] {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--content-brand);
+    cursor: pointer;
+}
+
+.formSectionLabel {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--content-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.formHint {
+    font-size: 11px;
+    color: #999;
+    margin-top: 2px;
+}
+
+/* ── Modal actions ── */
+.modalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 4px;
+}
+
+.btnSecondary {
+    padding: 7px 18px;
+    border: 1.5px solid var(--border-color);
+    background: var(--background-primary);
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: var(--fs-12);
+    font-weight: 500;
+    color: var(--content-tertiary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btnSecondary:hover {
+    background: var(--background-secondary);
+}
+
+.btnPrimary {
+    padding: 7px 18px;
+    border: none;
+    background: var(--content-brand);
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: var(--fs-12);
+    font-weight: 500;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.btnPrimary:hover {
+    background: #1d4ed8;
+}
+
+/* ── Settings tab bar ── */
+.tabBar {
+    display: flex;
+    gap: 3px;
+    background: #f3f3f3;
+    border-radius: 8px;
+    padding: 3px;
+    width: fit-content;
+}
+
+.tabBtn {
+    padding: 5px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    background: transparent;
+    color: var(--content-tertiary);
+    transition: all 0.2s ease;
+}
+
+.tabBtn.active {
+    background: var(--background-primary);
+    color: var(--content-primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* ── JSON export panel ── */
+.jsonPanel {
+    margin-top: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.jsonPanelHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--background-secondary);
+    border-bottom: 1px solid var(--border-color);
+    font-size: var(--fs-12);
+    font-weight: 600;
+    color: var(--content-secondary);
+}
+
+.jsonPanelBody {
+    background: #1e293b;
+    padding: 14px;
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.jsonPanelBody pre {
+    font-family: monospace;
+    font-size: 12px;
+    color: #86efac;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+.copyBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 11px;
+    color: #94a3b8;
+    transition: all 0.2s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.copyBtn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+}
+
+/* ── Grid resize wrapper ── */
+.tableResizeWrapper {
+    position: relative;
+    display: block;
+    /* block so sibling canvas items flow normally */
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.tableResizeWrapper .tableWrapper {
+    width: 100%;
+}
+
+/* ── Right-edge resize handle ── */
+.tableResizeHandle {
+    position: absolute;
+    top: 0;
+    right: -5px;
+    width: 10px;
+    height: 100%;
+    cursor: col-resize;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    user-select: none;
+}
+
+.tableResizeHandle::after {
+    content: '';
+    display: block;
+    width: 3px;
+    height: 32px;
+    border-radius: 2px;
+    background: var(--border-color);
+    transition:
+        background 0.15s ease,
+        height 0.15s ease;
+}
+
+.tableResizeHandle:hover::after,
+.tableResizeHandleActive::after {
+    background: var(--content-brand) !important;
+    height: 48px !important;
+}
+
+/* ── Snap indicator shown while dragging ── */
+.tableResizeSnapBadge {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    right: 0;
+    background: var(--content-brand);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    padding: 2px 8px;
+    border-radius: 5px;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+}
+
+.tableResizeSnapBadge::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    right: 10px;
+    border: 4px solid transparent;
+    border-top-color: var(--content-brand);
+}
+
+/* ── Dragging cursor override for entire page ── */
+.tableResizingActive,
+.tableResizingActive * {
+    cursor: col-resize !important;
+    user-select: none !important;
+}
+
+/* ── Content row (preview + clear btn) ── */
+.cellContentRow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 30px;
+}
+
+.cellContentPreview {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ── Clear button ── */
+.cellDropChipClear {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    color: #93b4ef;
+    flex-shrink: 0;
+    transition:
+        color 0.15s ease,
+        background 0.15s ease;
+}
+
+.cellDropChipClear:hover {
+    color: #ef4444;
+    background: #fee2e2;
+}
+
+/* ── Column width resize handle (right edge of th) ── */
+.colResizeHandle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 6px;
+    height: 100%;
+    cursor: col-resize;
+    z-index: 2;
+    user-select: none;
+}
+
+.colResizeHandle::after {
+    content: '';
+    position: absolute;
+    right: 1px;
+    top: 20%;
+    height: 60%;
+    width: 2px;
+    border-radius: 2px;
+    background: transparent;
+    transition: background 0.15s;
+}
+
+th:hover .colResizeHandle::after {
+    background: var(--border-color);
+}
+
+.colResizeHandle:hover::after,
+.colResizeHandle:active::after {
+    background: var(--content-brand) !important;
+}

@@ -1,0 +1,193 @@
+.notificationItem {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 12px;
+    border-radius: 12px;
+    background: var(--background-secondary, #f3f3f3);
+    padding: 16px;
+    transition: background 0.2s ease-in-out;
+    overflow: hidden;
+    min-height: fit-content;
+}
+
+.seen {
+    background: var(--background-secondary, #f3f3f3);
+}
+
+.seen:hover {
+    background: var(--background-secondary, #f3f3f3);
+}
+
+.unseen {
+    background: var(--background-selected, #e7eefd);
+}
+
+.unseen:hover {
+    background: var(--background-secondary, #f3f3f3);
+}
+
+.notificationContent {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: flex-start;
+}
+
+.notificationContentLeft {
+    display: flex;
+    gap: 6px;
+}
+
+.notificationIcon {
+    border-radius: 50%;
+    background: #fff;
+    width: var(--wh-400);
+    height: var(--wh-400);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.text h3 {
+    overflow: hidden;
+    color: var(--content-brand, #0d3caf) !important;
+    font-feature-settings:
+        'liga' off,
+        'clig' off;
+    text-overflow: ellipsis;
+
+    /* 14/Medium */
+    font-family: Poppins;
+    font-size: var(--fs-14, 14px);
+    font-style: normal;
+    font-weight: 500;
+    line-height: var(--lh-20, 20px); /* 142.857% */
+    transition: color 0.25s ease-in-out;
+}
+
+.text p {
+    font-size: var(--fs-50);
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    transition: color 0.25s ease-in-out;
+}
+
+.description {
+    color: var(--content-tertiary, #666);
+    font-feature-settings:
+        'liga' off,
+        'clig' off;
+
+    font-family: Poppins;
+    font-size: var(--fs-12, 12px);
+    font-style: normal;
+    font-weight: 500;
+    line-height: var(--lh-18, 18px); /* 150% */
+    transition: color 0.25s ease-in-out;
+}
+
+.notificationRight {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    max-height: 40px;
+
+    transform: translateX(50px);
+    transition: transform 0.2s ease-in-out;
+}
+
+.notificationDate {
+    display: flex;
+    align-items: center;
+    height: 20px;
+    color: var(--content-tertiary-inverse, #b2b2b2);
+    text-align: right;
+    font-feature-settings:
+        'liga' off,
+        'clig' off;
+
+    /* 10/Medium */
+    font-family: Poppins;
+    font-size: var(--fs-10, 10px);
+    font-style: normal;
+    font-weight: 500;
+    line-height: var(--lh-14, 14px); /* 140% */
+    padding: 4px 6px;
+    border-radius: var(--r-50);
+}
+
+.notificationItem:hover .notificationRight,
+.notificationItem:hover .deleteButton {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.notificationItem.seen .notificationDate {
+    border-radius: 2px;
+    border-right: 3px solid var(--content-tertiary, #666);
+}
+
+.notificationItem.unseen .notificationDate {
+    border-right: var(--r-75) solid #004ddd;
+}
+
+/* seen - default */
+.notificationItem.seen .text h3 {
+    color: var(--content-brand, #0d3caf);
+}
+
+.notificationItem.seen .text p {
+    color: var(--content-tertiary, #666);
+}
+
+.notificationItem.seen .description {
+    color: var(--content-tertiary, #666);
+}
+
+/* seen - hover */
+.notificationItem.seen:hover .text h3 {
+    color: hsl(var(--clr-primary-900));
+}
+
+.notificationItem.seen:hover .text p {
+    color: hsl(var(--clr-grey-600));
+}
+
+.notificationItem.seen:hover .description {
+    color: hsl(var(--clr-grey-900));
+}
+
+/* unseen - default */
+.notificationItem.unseen .text h3 {
+    color: hsl(var(--clr-primary-500));
+}
+
+.notificationItem.unseen .text p {
+    color: hsl(var(--clr-primary-900));
+}
+
+.notificationItem.unseen .description {
+    color: hsl(var(--clr-primary-900));
+}
+
+/* unseen - hover */
+.notificationItem.unseen:hover .text h3 {
+    color: hsl(var(--clr-primary-500));
+}
+
+.notificationItem.unseen:hover .text p {
+    color: hsl(var(--clr-primary-900));
+}
+
+.notificationItem.unseen:hover .description {
+    color: hsl(var(--clr-primary-900));
+}

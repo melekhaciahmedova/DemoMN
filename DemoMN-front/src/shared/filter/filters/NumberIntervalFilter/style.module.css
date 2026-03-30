@@ -1,0 +1,166 @@
+.inputContainer {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.container {
+    width: 100%;
+}
+
+.inputWrapper {
+    width: 100%;
+    border-radius: var(--br-xxl, 12px);
+    background: var(--background-secondary, #f3f3f3);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.labelWrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.label {
+    color: var(--content-secondary, #333);
+    font-size: var(--fs-12, 12px);
+    font-style: normal;
+    font-weight: 600;
+    line-height: var(--lh-14, 14px); /* 116.667% */
+    margin-bottom: 1px;
+}
+
+.switchButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.inputWrapper {
+    position: relative;
+}
+
+.inputField {
+    padding: 8px;
+    font-size: 14px;
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    background: var(--background-secondary, #f3f3f3);
+    transition: all 0.3s ease;
+    outline: none;
+    border-radius: var(--br-xxl, 12px);
+    border: 1px solid var(--border-tertiary, #ccc);
+}
+
+.rangeWrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 10px;
+}
+
+.rangeSeparator {
+    font-size: 18px;
+    color: #333;
+}
+
+.inputField::placeholder {
+    color: var(--content-tertiary, #666);
+    font-size: var(--fs-14, 14px);
+    font-style: normal;
+    font-weight: 400;
+    line-height: var(--lh-20, 20px);
+    transition: all 0.2s ease-in-out;
+}
+
+.inputField:not(:disabled):not(:focus-within):hover {
+    background: var(--background-disabled, #f3f3f3);
+}
+
+.inputField:not(:disabled):not(:focus-within):hover::placeholder {
+    color: var(--content-secondary, #333);
+}
+
+.inputField:focus-within {
+    border-color: var(--border-brand, #0d3caf);
+    background: var(--background-primary, #fff);
+}
+
+.inputField:focus-within::placeholder {
+    color: var(--content-tertiary, #666);
+}
+
+.inputField:not(:focus):not(:placeholder-shown):not(.error) {
+    border: 1px solid var(--border-tertiary, #ccc);
+    background: var(--background-secondary, #f3f3f3);
+}
+
+.inputField:disabled {
+    background: var(--background-disabled, #f3f3f3);
+    color: var(--content-disabled, #a6a6a6);
+}
+.inputField:disabled::placeholder {
+    background: var(--background-disabled, #f3f3f3);
+    color: var(--content-disabled, #a6a6a6);
+}
+
+.inputField.error {
+    background: var(--background-primary, #fff);
+    border: 1px solid var(--border-negative, #f44336);
+}
+
+.inputFieldSingle {
+    width: 100%;
+}
+
+.inputFieldRange {
+    width: 49%;
+}
+
+.clearButton {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    background-color: transparent;
+    border: none;
+    color: #005a9e;
+    cursor: pointer;
+    font-size: 14px;
+}
+.inputWrapper:focus-within {
+    border-color: hsl(var(--clr-primary-500));
+    background-color: #ffffff;
+}
+.inlineContainer {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: row-reverse;
+    gap: 10px;
+}
+
+.inlineContainer .labelWrapper {
+    margin-bottom: 0;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.inlineContainer .inputWrapper {
+    flex-grow: 1;
+}
+
+.compactPadding {
+    padding: 6px 8px !important;
+}
+
+.inlineContainer .inputField,
+.inlineContainer .inputFieldSingle,
+.inlineContainer .inputFieldRange {
+    padding: 6px 8px;
+    font-size: 13px;
+}

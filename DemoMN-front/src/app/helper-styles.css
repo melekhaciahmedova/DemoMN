@@ -1,0 +1,388 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+*:not(html) {
+    font-size: var(--fs-14);
+}
+
+html {
+    /* overflow: hidden; */
+    scroll-behavior: smooth;
+}
+
+body {
+    height: 100dvh;
+    color: hsl(var(--clr-foreground));
+    background: hsl(var(--clr-background));
+}
+#root {
+    height: 100dvh;
+}
+main {
+    height: 100%;
+}
+.wrapper {
+    min-height: 100%;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+}
+.container {
+    width: 100%;
+    padding-left: var(--pm-500);
+    padding-right: var(--pm-500);
+    margin: 0 auto;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+@media (min-width: 1400px) {
+    .container {
+        width: 90%;
+    }
+}
+@media (min-width: 1140px) and (max-width: 1400px) {
+    .container {
+        width: 1080px;
+    }
+}
+@media (min-width: 900px) and (max-width: 1140px) {
+    .container {
+        width: 90%;
+    }
+}
+
+@media (min-width: 600px) and (max-width: 900px) {
+    .container {
+        width: 95%;
+    }
+}
+
+button {
+    background: transparent;
+    outline: none;
+    border: none;
+    cursor: pointer;
+    transition: all var(--animation);
+}
+ol,
+ul,
+li,
+a {
+    text-decoration: none;
+}
+li {
+    display: inline-flex;
+}
+
+/* Scrollbar */
+*::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+}
+*::-webkit-scrollbar-track {
+    background: var(--background-secondary, #f3f3f3);
+    border-radius: 4px;
+}
+*::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    background: var(--background-strong, #bfbfbf);
+}
+
+.header-menu {
+    border: none;
+    outline: none;
+    min-width: 130px;
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 12px !important;
+    background-color: var(--background-primary, #fff) !important;
+    box-shadow: 0 4px 8px 0 rgba(91, 118, 168, 0.12);
+}
+
+.header-menu [data-part='item'] {
+    width: 100%;
+    padding: 8px 10px;
+    transition: all 0.3s ease;
+    color: var(--content-tertiary, #666);
+    font-feature-settings:
+        'liga' off,
+        'clig' off;
+    font-family: Poppins;
+    font-size: var(--fs-14, 14px);
+    font-style: normal;
+    font-weight: 400;
+    line-height: var(--lh-20, 20px);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.header-menu [data-part='item']:hover {
+    color: var(--content-primary, #1a1a1a);
+    background: var(--background-secondary, #f3f3f3);
+}
+.header-menu [data-part='item']:hover > svg {
+    color: var(--content-primary, #1a1a1a) !important;
+}
+.header-menu [data-part='item']:hover > span {
+    color: var(--content-primary, #1a1a1a) !important;
+}
+.header-menu [data-part='separator'] {
+    border: 1px solid var(--content-primary, #1a1a1a);
+}
+
+[data-scope='menu'][data-part='content'],
+[data-scope='menu'][data-part='positioner'] {
+    background: hsl(var(--clr-white));
+    border-radius: var(--r-300);
+}
+[data-scope='menu'][data-part='content'][data-state='open'] {
+    animation: menuFadeIn var(--animation) ease-in-out;
+}
+[data-scope='menu'][data-part='content'][data-state='closed'] {
+    animation: menuFadeOut var(--animation) ease-in-out;
+}
+@keyframes menuFadeIn {
+    from {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes menuFadeOut {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(10px);
+        opacity: 0;
+    }
+}
+
+/* Date Picker (RSuit) */
+
+.rs-calendar {
+    background: var(--background-primary, #fff) !important;
+}
+
+.rs-picker-toolbar {
+    background: var(--background-primary, #fff) !important;
+    border-top: 1px solid var(--border-subtle, #ebebeb) !important;
+}
+.rs-picker-popup {
+    z-index: 1981273071280123 !important;
+}
+
+.rs-btn-link {
+    color: var(--content-brand, #0c1f45) !important;
+    font-size: var(--fs-14, 14px) !important;
+}
+
+.rs-calendar-only-time .rs-calendar-time-dropdown,
+.rs-calendar-time-dropdown-column-title {
+    background: var(--background-primary, #fff) !important;
+}
+
+.rs-calendar-time-dropdown-cell:hover {
+    background: var(--background-selected, #c5cfe3) !important;
+    color: var(--content-brand-bold, #071329) !important;
+}
+.rs-btn-primary {
+    background: var(--background-brand) !important;
+    color: var(--background-primary, #fff) !important;
+}
+.rs-btn-subtle:hover {
+    background-color: var(--background-secondary, #f3f3f3) !important;
+    color: var(--content-primary, #1a1a1a) !important;
+}
+.rs-btn-close:hover {
+    background-color: var(--background-secondary, #f3f3f3) !important;
+    color: var(--content-primary, #1a1a1a) !important;
+}
+.rs-picker {
+    transition: all 0.3s ease !important;
+}
+
+.rs-input-group:not(.rs-input-group-disabled).rs-input-group-focus,
+.rs-input-group:focus-within {
+    border: 1px solid var(--border-brand) !important;
+    outline: none !important;
+}
+
+.rs-picker:not(:focus-within):hover .rs-input-group.rs-input-group-inside,
+.rs-picker:not(:focus-within):hover .rs-input {
+    background-color: var(--background-secondary, #f3f3f3) !important;
+}
+
+.rs-calendar-table-cell:not(.rs-calendar-table-cell-selected):hover .rs-calendar-table-cell-content {
+    background-color: var(--background-brand, #0c1f45) !important;
+    color: var(--content-primary-inverse, #fff) !important;
+}
+.rs-input {
+    padding: 8px 11px !important;
+    color: var(--content-tertiary, #666) !important;
+    font-size: var(--fs-14, 14px) !important;
+    font-style: normal !important;
+    font-weight: 400 !important;
+    transition: all 0.3s ease !important;
+}
+
+.rs-picker-date > .rs-input-group.rs-input-group-inside .rs-input::placeholder {
+    color: var(--content-tertiary, #666) !important;
+    font-size: var(--fs-14, 14px);
+    font-style: normal;
+    font-weight: 400;
+    line-height: var(--lh-20, 20px);
+}
+
+.rs-picker-date > .rs-input-group.rs-input-group-inside .rs-input:not(:disabled):not(:focus-within):hover::placeholder {
+    color: var(--content-secondary, #333) !important;
+}
+
+.rs-calendar-month-dropdown-cell:hover .rs-calendar-month-dropdown-cell-content {
+    background-color: var(--background-brand, #0c1f45) !important;
+    color: var(--content-primary-inverse, #fff) !important;
+}
+
+.rs-calendar-table-cell-selected .rs-calendar-table-cell-content {
+    background-color: var(--background-brand, #0c1f45) !important;
+    color: var(--content-primary-inverse, #fff) !important;
+}
+
+.rs-calendar-month-dropdown-cell-active .rs-calendar-month-dropdown-cell-content,
+.rs-calendar-time-dropdown-cell.rs-calendar-time-dropdown-cell-active {
+    background-color: var(--background-brand, #0c1f45) !important;
+    color: var(--content-primary-inverse, #fff) !important;
+}
+
+.rs-picker-toolbar-right .rs-btn.rs-btn-primary {
+    color: var(--background-primary, #fff) !important;
+}
+.rs-calendar-header-title-date {
+    color: var(--content-secondary, #333) !important;
+}
+
+.rs-calendar-month-dropdown-year-active {
+    color: var(--background-secondary, #f3f3f3) !important;
+}
+
+.rs-calendar-table-cell-is-today .rs-calendar-table-cell-content {
+    box-shadow: inset 0 0 0 1px var(--border-brand) !important;
+}
+.rs-calendar-time-view .rs-calendar-header-title-time {
+    color: var(--content-secondary, #333) !important;
+}
+
+:where(.css-dev-only-do-not-override-1a3rktk).ant-color-picker-trigger .ant-color-picker-color-block {
+    border-radius: 8px !important;
+}
+
+.ant-color-picker-trigger {
+    background: var(--background-primary, #fff);
+}
+.rs-picker-menu {
+    z-index: 99999 !important;
+    pointer-events: all !important;
+}
+.rs-picker-popup.rs-picker-popup-date {
+    top: 20px !important;
+    transform: translateX(-10px) !important;
+}
+.rs-calendar-time-view.rs-calendar-only-time {
+    width: 140px !important;
+}
+
+.rs-input-group {
+    background: var(--background-primary, #fff) !important;
+    border: 1px solid var(--border-tertiary, #ccc) !important;
+    border-radius: var(--br-xl, 8px) !important;
+    transition: all 0.3s ease !important;
+}
+
+.rs-input {
+    padding: 8px 11px !important;
+    color: var(--content-tertiary, #666) !important;
+    font-size: var(--fs-14, 14px) !important;
+    font-style: normal !important;
+    font-weight: 400 !important;
+    transition: all 0.3s ease !important;
+    border-radius: var(--br-xl, 8px) !important;
+}
+
+.rs-picker-date > .rs-input-group.rs-input-group-inside .rs-input::placeholder {
+    color: var(--content-tertiary, #666) !important;
+    font-size: var(--fs-14, 14px);
+    font-style: normal;
+    font-weight: 400;
+    line-height: var(--lh-20, 20px);
+}
+
+.rs-input-group.rs-input-group-disabled,
+.rs-input:disabled {
+    cursor: none !important;
+    color: var(--content-disabled, #a6a6a6) !important;
+    background: var(--background-disabled, #f3f3f3) !important;
+}
+
+.rs-picker-input-group.rs-input-group.rs-input-group-inside input {
+    background-color: transparent !important;
+}
+
+.rs-picker-has-value .rs-picker-input-group.rs-input-group.rs-input-group-inside input {
+    background-color: var(--background-secondary, #f3f3f3) !important;
+}
+
+.rs-picker-has-value .rs-input-group.rs-input-group-inside {
+    background: var(--background-secondary, #f3f3f3) !important;
+}
+
+.rs-input-group-addon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transform: translateY(-2px);
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-100%);
+    }
+    50% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes flicker {
+    0%,
+    19%,
+    21%,
+    23%,
+    25%,
+    54%,
+    56%,
+    100% {
+        opacity: 1;
+    }
+    20%,
+    22%,
+    24%,
+    55% {
+        opacity: 0;
+    }
+}

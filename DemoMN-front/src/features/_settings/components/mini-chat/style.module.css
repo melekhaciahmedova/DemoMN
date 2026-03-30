@@ -1,0 +1,247 @@
+/* =======================
+   🟢 Wrapper & Animasiya
+   ======================= */
+.miniChatWrapper {
+    position: fixed;
+    right: 14px;
+    bottom: 16px;
+    transform-origin: bottom right;
+    transition: all 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+    opacity: 1;
+    z-index: 1000;
+}
+
+.miniChatWrapper.show {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.miniChatWrapper.hide {
+    transform: scale(0.3) translateY(150%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* =======================
+   🟣 Mini Chat Box
+   ======================= */
+.miniChat {
+    width: 400px;
+    height: 520px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 8px;
+    border-radius: 16px;
+    background: var(--background-secondary, #f3f3f3);
+    box-shadow:
+        0 4px 4px rgba(0, 0, 0, 0.08),
+        -8px 0 8px rgba(108, 125, 140, 0.08);
+}
+
+/* =======================
+   Header
+   ======================= */
+.miniChatHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+}
+
+.miniChatHeader span {
+    color: var(--content-secondary, #333);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* =======================
+   Body
+   ======================= */
+
+.miniChatBody {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-radius: 20px;
+    background: url('../../../../shared/icons/content.svg') center / cover no-repeat;
+    overflow-y: auto;
+    height: 100px;
+}
+
+[data-theme='dark'] .miniChatBody {
+    background: url('../../../../shared/icons/content-dark.svg') center / cover no-repeat;
+}
+
+.chatHeader {
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    width: 96%;
+    border-radius: var(--br-2xl, 12px);
+    background: var(--background-primary, #fff);
+    z-index: 12;
+    position: sticky;
+    top: 0;
+}
+
+.chatHeaderInfo {
+    display: flex;
+    flex-direction: column;
+    margin-left: 12px;
+    gap: 2px;
+}
+
+.chatHeaderInfo h4 {
+    color: var(--content-brand, #0d3caf);
+    font-family: Poppins;
+    font-size: var(--fs-14);
+    font-weight: 500;
+    margin: 0;
+}
+
+.chatHeaderInfo span {
+    color: var(--content-primary, #1a1a1a);
+    font-family: Poppins;
+    font-size: var(--fs-12);
+    font-weight: 400;
+}
+
+.messagesContainerMini {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+    padding: 10px 8px;
+}
+
+.customAvatar {
+    background: var(--background-selected, #e7eefd) !important;
+    border-radius: var(--br-2xl) !important;
+}
+
+.customAvatar svg {
+    color: var(--content-brand) !important;
+}
+
+.userAvatar {
+    background: var(--background-primary, #fff) !important;
+}
+
+/* Separator */
+.dateSeparatorMini {
+    text-align: center;
+    font-size: 12px;
+    color: var(--content-tertiary, #777);
+    margin: 4px 0;
+}
+
+/* Mesajlar */
+.messageRowMini {
+    display: flex;
+    align-items: flex-end;
+}
+
+.messageRowMini.left {
+    justify-content: flex-start !important;
+}
+
+.messageRowMini.right {
+    justify-content: flex-end !important;
+    align-items: flex-end !important;
+}
+
+.avatarMini {
+    margin-right: 8px;
+}
+
+.messageContentMini {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 80%;
+    width: 100%;
+}
+
+.right.messageContentMini {
+    align-items: flex-end !important;
+}
+
+.messageBubbleMini {
+    background: var(--background-tertiary, #f1f1f1);
+    border-radius: 12px;
+    padding: 8px 12px;
+    max-width: 70%;
+    word-break: break-word;
+}
+
+.messageRowMini.right .messageBubbleMini {
+    background: var(--background-brand, #0d3caf);
+    color: #fff;
+}
+
+.imageMini {
+    width: 120px;
+    border-radius: 8px;
+    margin-top: 4px;
+}
+
+/* Saat və ikon */
+.messageTimeMini {
+    font-size: 10px;
+    opacity: 0.7;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.timeRight {
+    justify-content: flex-end !important;
+}
+
+/* Input */
+.inputWrapperMini {
+    padding: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Boş vəziyyət */
+.emptyMini {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--content-secondary, #555);
+    font-size: 14px;
+}
+
+/* =======================
+   Side Buttons
+   ======================= */
+.sideButtons {
+    position: absolute;
+    top: 30px;
+    right: calc(388px + 12px);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 2;
+}
+
+.sideButtons button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-top-left-radius: 24px;
+    border-bottom-left-radius: 24px;
+    background: var(--background-brand, #0d3caf);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+    transition: all 0.2s ease-in-out;
+}

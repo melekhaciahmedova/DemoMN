@@ -1,0 +1,70 @@
+.newContentWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* 20px */
+}
+
+.notificationHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.notificationHeaderLeft {
+    display: flex;
+    gap: 8px; /* 8px */
+}
+
+.backButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.notificationHeaderTitle {
+    overflow: hidden;
+    color: var(--content-brand-bold, #061d55);
+    text-overflow: ellipsis;
+    font-family: Poppins;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.notificationHeaderRight {
+    display: flex;
+    gap: 6px; /* 8px */
+}
+
+.customToolbar {
+    border: none !important;
+    padding: 0 !important;
+}
+
+.notificationBody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* 20px */
+    width: 100%;
+}
+
+.notificationTextEditor {
+    display: flex;
+    flex-direction: column;
+    gap: 4px; /* 4px */
+}
+
+.notificationTextEditor > p {
+    color: hsl(var(--clr-primary-900));
+    font-feature-settings:
+        'liga' off,
+        'clig' off;
+    font-size: var(--fs-50); /* 12px */
+    font-style: normal;
+    font-weight: 500;
+    line-height: var(--wh-150); /* 1rem */
+    margin-bottom: 0;
+}

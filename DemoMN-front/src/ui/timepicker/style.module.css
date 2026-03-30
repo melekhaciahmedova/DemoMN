@@ -1,0 +1,90 @@
+.wrapper {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    position: relative;
+}
+
+.labelTop {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.labelLeft {
+    flex-direction: row;
+    align-items: center;
+}
+
+.labelLeft .label {
+    min-width: 100px;
+    margin-bottom: 0;
+}
+
+.pickerContainer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.label {
+    color: var(--content-secondary, #333);
+    font-size: var(--fs-14, 14px);
+    font-weight: 600;
+    line-height: var(--lh-18, 18px);
+    white-space: nowrap;
+}
+
+.errorDescription {
+    color: #e5484d;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.wrapper.hasError :global(.rs-picker-toggle) {
+    border-color: var(--clr-red-400) !important;
+}
+
+.wrapper.hasError :global(.rs-input-group) {
+    border-color: var(--clr-red-400) !important;
+}
+
+.wrapper.hasError :global(.rs-input-group:focus-within) {
+    border-color: var(--clr-red-400) !important;
+}
+
+.customMenu :global(.rs-picker-toolbar-right .rs-btn.rs-btn-primary) {
+    border-radius: var(--br-2xl);
+    background: var(--background-brand);
+}
+
+.size24 :global(.rs-picker-input-group.rs-input-group.rs-input-group-inside) {
+    height: 24px !important;
+    border-radius: var(--br-xl, 8px) !important;
+    padding: var(--space-100, 2px) var(--space-200, 4px) !important;
+}
+.size28 :global(.rs-picker-input-group.rs-input-group.rs-input-group-inside) {
+    height: 28px !important;
+    border-radius: var(--br-xl, 8px) !important;
+    padding: var(--space-200, 4px) var(--space-300, 8px) !important;
+}
+.size32 :global(.rs-picker-input-group.rs-input-group.rs-input-group-inside) {
+    height: 32px !important;
+    padding: var(--space-300, 8px) !important;
+    padding: var(--space-300, 8px) !important;
+}
+.size36 :global(.rs-picker-input-group.rs-input-group.rs-input-group-inside) {
+    height: 36px !important;
+    padding: var(--space-300, 8px) !important;
+    padding: var(--space-300, 8px) !important;
+}
+.size44 :global(.rs-picker-input-group.rs-input-group.rs-input-group-inside) {
+    height: 44px !important;
+    padding: var(--space-300, 8px) !important;
+    padding: var(--space-400, 14px) var(--space-450, 16px) !important;
+}
+
+.size24 :global(.rs-picker-toggle-caret),
+.size24 :global(.rs-picker-toggle-clean) {
+    top: 2px !important;
+}

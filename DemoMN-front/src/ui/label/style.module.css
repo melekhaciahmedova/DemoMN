@@ -1,0 +1,36 @@
+.labelRoot {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    white-space: nowrap;
+    position: relative;
+}
+
+.labelText {
+    font-size: var(--label-fs, 14px);
+    font-weight: var(--label-fw, 400);
+    color: var(--label-color, #344054);
+    background-color: var(--label-bg, transparent);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    display: block;
+}
+
+.labelContent {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.labelText {
+    white-space: nowrap;
+}
+
+.line {
+    flex: 1;
+    height: 2px;
+    border-radius: var(--br-pill);
+    background: var(--content-secondary-brand);
+}

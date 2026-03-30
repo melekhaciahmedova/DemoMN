@@ -1,0 +1,6 @@
+using MediatR;
+using DemoMN.Application.Common.BaseGenerics;
+using DemoMN.Application.Features.Senedlerintesdiqlenmesimarsrutu_ModalForms.DTOs.Senedlerintesdiqlenmesimarsrutu_ModalForm;
+
+namespace DemoMN.Application.Features.Senedlerintesdiqlenmesimarsrutu_ModalForms.Commands.DeleteSenedlerintesdiqlenmesimarsrutu_ModalForm;
+public sealed record DeleteSenedlerintesdiqlenmesimarsrutu_ModalFormCommand(Guid Id) : IRequest<Result<DeleteSenedlerintesdiqlenmesimarsrutu_ModalFormDto>>;

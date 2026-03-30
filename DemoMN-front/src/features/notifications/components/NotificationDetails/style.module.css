@@ -1,0 +1,108 @@
+.notificationDetailsContent {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.notificationHeader {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: flex-start;
+}
+
+.notificationHeaderLeft {
+    display: flex;
+    gap: 4px;
+}
+
+.backButton {
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.notificationIcon {
+    border-radius: 50%;
+    background: hsl(var(--clr-white-200));
+    width: var(--wh-400);
+    height: var(--wh-400);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: var(--pm-100);
+}
+
+.text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+}
+
+.text h3 {
+    overflow: hidden;
+    color: var(--content-brand-bold, #061d55);
+    text-overflow: ellipsis;
+    font-family: Poppins;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.text p {
+    color: var(--content-tertiary, #666);
+    font-family: Poppins;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.notificationRight {
+    color: var(--content-tertiary, #666);
+    text-align: right;
+    font-family: Poppins;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.description {
+    text-overflow: ellipsis;
+    font-size: var(--fs-50);
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    transition: color 0.25s ease-in-out;
+}
+
+.notificationBody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.notificationBody h3 {
+    overflow: hidden;
+    color: var(--content-brand-bold, #061d55);
+    text-overflow: ellipsis;
+    font-family: Poppins;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+}
+
+.notificationBody p {
+    color: var(--content-brand-bold, #061d55);
+    font-family: Poppins;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+}

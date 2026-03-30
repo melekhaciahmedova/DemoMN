@@ -1,0 +1,156 @@
+.header {
+    height: auto;
+    background: var(--background-secondary, #f3f3f3);
+    width: 100%;
+}
+
+.layout {
+    display: flex;
+    overflow: hidden;
+    height: calc(100dvh - 90px);
+    max-height: calc(100dvh - 90px);
+}
+
+.layoutSidebar {
+    position: relative;
+    transition: width 0.3s ease;
+    height: 100%;
+    background: var(--background-secondary, #f3f3f3);
+}
+
+.layoutSidebar.unpinned.small {
+    width: 250px;
+}
+
+.layoutSidebar.unpinned.normal {
+    width: 280px;
+}
+
+.layoutSidebar.unpinned.large {
+    width: 330px;
+}
+
+.layoutSidebar.pinned {
+    width: 76px;
+}
+
+.layoutNavbar {
+    height: 50px;
+    background: hsl(var(--clr-background));
+    display: flex;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.layoutContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-x: auto;
+    padding-right: 10px;
+    background: var(--background-secondary, #f3f3f3);
+}
+
+.mainLayout {
+    height: 100%;
+    width: 100%;
+}
+
+.sidebarToggleBtn {
+    position: absolute;
+    color: hsl(var(--clr-primary-500));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    z-index: 100;
+
+    display: flex;
+    width: 29px;
+    height: 29px;
+    padding: 4px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    border-radius: 12px;
+    border: 1px solid var(--border-inverse, #fff);
+    background: var(--background-primary, #fff);
+
+    box-shadow:
+        0 4px 8px 0 rgba(0, 0, 0, 0.1),
+        0 0 4px 0 rgba(0, 0, 0, 0.08);
+}
+
+.sidebarToggleBtn.left {
+    right: -15px;
+    bottom: 22px;
+}
+
+.sidebarToggleBtn.right {
+    left: -15px;
+    bottom: 20px;
+}
+
+.sidebarToggleBtn > svg {
+    transition: all var(--animation);
+}
+
+.sidebarToggleBtn.left > svg {
+    transform: rotate(0);
+}
+
+.sidebarToggleBtn.pinned.left > svg {
+    transform: rotate(180deg);
+}
+
+.sidebarToggleBtn.right > svg {
+    transform: rotate(180deg);
+}
+
+.sidebarToggleBtn.pinned.right > svg {
+    transform: rotate(0);
+}
+
+@media (max-width: 700px) {
+    .layoutSidebar {
+        display: none;
+    }
+
+    .unsupportedMessage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        text-align: center;
+        padding: 2rem;
+        color: hsl(var(--clr-primary-500));
+    }
+
+    .unsupportedMessage h2 {
+        font-size: 2rem;
+    }
+}
+
+/* calculator */
+.calcTrigger {
+    position: relative;
+    padding: var(--space-300, 8px) var(--space-325, 10px);
+    height: 36px;
+    border-radius: var(--br-2xl, 12px);
+    font-size: var(--fs-14, 14px);
+    font-weight: 500;
+    line-height: var(--lh-20, 20px);
+    color: var(--content-secondary-brand-bold, #071329);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--background-secondary-brand, #ecedee);
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.calcWrapper {
+    position: absolute;
+}
